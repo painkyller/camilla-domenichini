@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- bozza: non farla trovare su Google; togliere quando il sito è definitivo -->
+<title>Camilla Domenichini · Architetto</title>
+<!--
+  BOZZA del sito, 23/12/2026, nello stile del biglietto da visita (Art Déco nero e oro, retro crema).
+  I testi tra [parentesi quadre] e le schede dei progetti sono segnaposto da sostituire.
+  Caratteri: quelli del biglietto (Agency FB, Copperplate Gothic) se presenti sul PC;
+  altrimenti Antonio e Marcellus SC da Google Fonts, molto simili.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400&family=Marcellus+SC&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nero: #141518;
+    --nero2: #1b1c20;
+    --oro: #c9a35a;
+    --oro-chiaro: #e6c983;
+    --oro-scuro: #a8843f;
+    --crema: #f4ebdb;
+    --crema2: #ebe0cb;
+    --testo: #3a352d;
+    --grigio: #8a7f6e;
+    --titolo: "Agency FB", "Antonio", "Arial Narrow", sans-serif;
+    --maiuscoletto: "Copperplate Gothic Light", "Copperplate Gothic", "Marcellus SC", serif;
+    --corpo: "Cormorant Garamond", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--nero); color: var(--testo); font-family: var(--corpo); font-size: 20px; line-height: 1.6; }
+  a { color: inherit; }
+
+  /* ---------- menu ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6vw; background: rgba(20,21,24,.94); backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(201,163,90,.35);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo svg { width: 40px; height: 40px; }
+  .logo span { font-family: var(--titolo); color: var(--oro-chiaro); font-size: 22px; letter-spacing: 5px; }
+  nav ul { list-style: none; display: flex; gap: 34px; margin: 0; padding: 0; }
+  nav ul a {
+    font-family: var(--maiuscoletto); color: var(--oro); text-decoration: none;
+    font-size: 14px; letter-spacing: 4px; padding-bottom: 4px; border-bottom: 1px solid transparent; transition: .25s;
+  }
+  nav ul a:hover { color: var(--oro-chiaro); border-color: var(--oro); }
+  .apri-menu { display: none; background: none; border: 1px solid var(--oro); color: var(--oro); font-size: 20px; padding: 2px 10px; cursor: pointer; }
+
+  /* ---------- apertura (come il fronte del biglietto) ---------- */
+  .apertura { position: relative; overflow: hidden; min-height: calc(100vh - 69px); display: grid; place-items: center; padding: 6vh 6vw; background: var(--nero); }
+
+  /* il fondo nero è un liquido sotto un telo: a ogni battito della scritta si increspa */
+  #liquido { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cornice { position: relative; z-index: 1; width: min(1100px, 100%); }
+  .cornice > svg.bordo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cornice .dentro { position: relative; padding: 9% 8% 7%; text-align: center; }
+  .sole { width: min(420px, 60%); display: block; margin: 0 auto 26px; }
+  h1 {
+    font-family: var(--titolo); font-weight: 400; color: var(--oro-chiaro);
+    font-size: clamp(34px, 5vw, 74px); letter-spacing: .15em; margin: 0 0 0 .15em; line-height: 1.1;
+  }
+  .rombo { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 22px auto; }
+  .rombo i { display: block; height: 3px; width: min(190px, 22vw); background: var(--oro); }
+  .rombo b { width: 22px; height: 22px; background: var(--oro); transform: rotate(45deg); }
+  .professione { font-family: var(--maiuscoletto); color: var(--oro); letter-spacing: .5em; font-size: clamp(16px, 2.2vw, 28px); margin: 0 0 0 .5em; }
+  .gradini { display: grid; justify-items: center; gap: 9px; margin-top: 44px; }
+  .gradini i { display: block; height: 2px; background: var(--oro); }
+  .frase { font-style: italic; color: #cdbb95; font-size: clamp(18px, 2vw, 24px); margin: 30px auto 0; max-width: 640px; }
+  .bottone {
+    display: inline-block; margin-top: 34px; padding: 13px 34px; border: 1px solid var(--oro);
+    font-family: var(--maiuscoletto); letter-spacing: 4px; font-size: 14px; color: var(--oro-chiaro); text-decoration: none; transition: .25s;
+  }
+  .bottone:hover { background: var(--oro); color: var(--nero); }
+
+  /* ---------- sezioni chiare (come il retro) ---------- */
+  section.chiara { background: var(--crema); padding: 110px 6vw; }
+  section.chiara.alt { background: var(--crema2); }
+  .contenuto { max-width: 1100px; margin: 0 auto; }
+  .titolo-sez { text-align: center; margin-bottom: 60px; }
+  .titolo-sez small { font-family: var(--maiuscoletto); color: var(--oro-scuro); letter-spacing: 6px; font-size: 14px; }
+  .titolo-sez h2 { font-family: var(--titolo); font-weight: 400; color: var(--nero); letter-spacing: .14em; font-size: clamp(34px, 5vw, 56px); margin: 6px 0 0; }
+  .titolo-sez .rombo i { background: var(--oro-scuro); width: 90px; height: 2px; }
+  .titolo-sez .rombo b { background: var(--oro-scuro); width: 14px; height: 14px; }
+  .segnaposto { color: var(--grigio); font-style: italic; }
+
+  /* studio */
+  .studio { display: grid; grid-template-columns: 300px 1fr; gap: 70px; align-items: center; }
+  .monogramma svg { width: 100%; height: auto; }
+  .studio p { margin: 0 0 18px; font-size: 22px; }
+  /* presentazione scritta a mano, in corsivo, con l'inchiostro blu-nero di una stilografica */
+  .stilografica p {
+    font-family: "Pinyon Script", "Edwardian Script ITC", cursive;
+    font-size: clamp(24px, 2.3vw, 31px); line-height: 1.55; color: #1e2a44; margin: 0 0 14px;
+    text-shadow: 0 0 .6px rgba(30,42,68,.55);       /* il leggero alone dell'inchiostro sulla carta */
+  }
+  .stilografica .firma { font-size: clamp(34px, 3.4vw, 46px); text-align: right; margin: 22px 10px 0 0; color: #18223a; }
+
+  /* servizi */
+  .servizi { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+  .servizio { position: relative; padding: 40px 30px 34px; background: var(--crema); text-align: center; }
+  .servizio::before, .servizio::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--oro-scuro); pointer-events: none; }
+  .servizio::after { inset: 7px; border-width: 1px; opacity: .6; }
+  .servizio svg { width: 54px; height: 54px; margin-bottom: 14px; }
+  .servizio h3 { font-family: var(--maiuscoletto); font-weight: 400; color: var(--nero); letter-spacing: 3px; font-size: 18px; margin: 0 0 10px; }
+  .servizio p { margin: 0; font-size: 18px; color: var(--testo); }
+
+  /* progetti */
+  .progetti { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+  .progetto { background: var(--nero); color: var(--crema); text-decoration: none; display: block; transition: transform .3s; }
+  .progetto:hover { transform: translateY(-5px); }
+  .progetto .foto {
+    aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; overflow: hidden;
+    background: repeating-linear-gradient(135deg, #1b1c20 0 18px, #202126 18px 36px);
+  }
+  .progetto .foto svg { width: 46%; opacity: .85; }
+  .progetto .foto em { position: absolute; bottom: 10px; right: 14px; font-size: 14px; color: var(--grigio); }
+  .progetto .didascalia { padding: 18px 22px 22px; border-top: 2px solid var(--oro); }
+  .progetto h3 { font-family: var(--titolo); font-weight: 400; letter-spacing: 3px; font-size: 26px; color: var(--oro-chiaro); margin: 0; }
+  .progetto p { margin: 2px 0 0; font-size: 17px; color: #b9ab90; font-style: italic; }
+
+  /* contatti */
+  .contatti { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 60px; align-items: center; max-width: 900px; margin: 0 auto; }
+  .contatti .linea { width: 2px; height: 100%; min-height: 220px; background: var(--oro); }
+  .riga { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; margin: 16px 0; }
+  .riga span { font-family: var(--maiuscoletto); color: var(--oro-scuro); letter-spacing: 4px; font-size: 16px; }
+  .riga a { font-family: "Segoe UI", system-ui, sans-serif; font-style: italic; color: var(--grigio); font-size: 22px; text-decoration: none; }
+  .riga a:hover { color: var(--nero); }
+
+  footer { background: var(--nero); color: #8f8167; text-align: center; padding: 50px 6vw; font-size: 16px; }
+  footer .gradini { margin: 0 0 20px; }
+  footer strong { font-family: var(--titolo); font-weight: 400; color: var(--oro); letter-spacing: 5px; font-size: 20px; }
+
+  .bozza {
+    position: fixed; bottom: 16px; left: 16px; z-index: 20; background: var(--oro); color: var(--nero);
+    font-family: var(--maiuscoletto); font-size: 12px; letter-spacing: 3px; padding: 6px 14px;
+  }
+
+  /* comparsa dolce delle sezioni */
+  .appare { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .appare.visto { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .appare { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } #liquido { display: none; } }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; position: absolute; top: 69px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--nero); border-bottom: 1px solid var(--oro); }
+    nav ul.aperto { display: flex; }
+    nav ul a { display: block; padding: 16px 6vw; }
+    .apri-menu { display: block; }
+    .studio, .contatti { grid-template-columns: 1fr; gap: 34px; }
+    .monogramma { max-width: 220px; margin: 0 auto; }
+    .contatti .linea { width: 120px; height: 2px; min-height: 0; margin: 0 auto; }
+    section.chiara { padding: 80px 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- simboli riusati -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cd" viewBox="0 0 270 270">
+      <path d="M135 0 L270 135 L135 270 L0 135 Z" fill="none" stroke="#b08a45" stroke-width="5"/>
+      <path d="M135 24 L246 135 L135 246 L24 135 Z" fill="none" stroke="#b08a45" stroke-width="2.5"/>
+      <text x="139" y="166" text-anchor="middle" font-family="Agency FB, Antonio, Arial Narrow, sans-serif" font-size="92" letter-spacing="8" fill="currentColor">CD</text>
+    </symbol>
+    <symbol id="torre" viewBox="0 0 220 215">
+      <g fill="none" stroke="#c9a35a" stroke-width="2.5">
+        <line x1="110" y1="0" x2="110" y2="30"/><rect x="93" y="30" width="33" height="18"/>
+        <rect x="73" y="48" width="73" height="31"/><rect x="50" y="79" width="120" height="44"/>
+        <rect x="25" y="123" width="170" height="88"/><path d="M89 211 V162 a21 21 0 0 1 42 0 V211"/>
+        <line x1="0" y1="211" x2="220" y2="211"/>
+        <path d="M52 140 v55 M74 140 v55 M146 140 v55 M168 140 v55 M73 92 v20 M97 92 v20 M123 92 v20 M147 92 v20 M100 58 v12 M110 58 v12 M120 58 v12" stroke-width="1.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <a class="logo" href="#inizio" aria-label="Inizio">
+    <svg style="color:#e6c983"><use href="#cd"/></svg>
+    <span>DOMENICHINI</span>
+  </a>
+  <button class="apri-menu" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('aperto')">☰</button>
+  <ul onclick="this.classList.remove('aperto')">
+    <li><a href="#studio">STUDIO</a></li>
+    <li><a href="#servizi">SERVIZI</a></li>
+    <li><a href="#progetti">PROGETTI</a></li>
+    <li><a href="#contatti">CONTATTI</a></li>
+  </ul>
+</nav>
+
+<!-- ===== APERTURA: il fronte del biglietto ===== -->
+<header class="apertura" id="inizio">
+  <canvas id="liquido" aria-hidden="true"></canvas>
+  <div class="cornice">
+    <svg class="bordo" viewBox="0 0 1100 640" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M36 4 H1064 V30 H1096 V610 H1064 V636 H36 V610 H4 V30 H36 Z" fill="none" stroke="#c9a35a" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <path d="M50 18 H1050 V44 H1082 V596 H1050 V622 H50 V596 H18 V44 H50 Z" fill="none" stroke="#c9a35a" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+      <g fill="none" stroke="#c9a35a" stroke-width="1.8" vector-effect="non-scaling-stroke">
+        <path d="M60 104 a44 44 0 0 0 44 -44 M60 84 a24 24 0 0 0 24 -24"/>
+        <path d="M60 536 a44 44 0 0 1 44 44 M60 556 a24 24 0 0 1 24 24"/>
+        <path d="M1040 536 a44 44 0 0 0 -44 44 M1040 556 a24 24 0 0 0 -24 24"/>
+        <path d="M1040 104 a44 44 0 0 1 -44 -44 M1040 84 a24 24 0 0 1 -24 -24"/>
+      </g>
+    </svg>
+    <div class="dentro">
+      <svg class="sole" viewBox="0 0 460 165" aria-hidden="true">
+        <g fill="none" stroke="#c9a35a" stroke-width="2.5">
+          <line x1="0" y1="162" x2="460" y2="162"/>
+          <path d="M97 162 a133 133 0 0 1 266 0"/><path d="M141 162 a89 89 0 0 1 178 0"/>
+          <line x1="230" y1="0" x2="230" y2="117"/>
+          <line x1="175" y1="30" x2="213" y2="122"/><line x1="285" y1="30" x2="247" y2="122"/>
+          <line x1="136" y1="68" x2="198" y2="130"/><line x1="324" y1="68" x2="262" y2="130"/>
+          <line x1="97" y1="108" x2="190" y2="145"/><line x1="363" y1="108" x2="270" y2="145"/>
+        </g>
+        <path d="M185 162 a45 45 0 0 1 90 0 Z" fill="#c9a35a"/>
+      </svg>
+      <h1>CAMILLA DOMENICHINI</h1>
+      <div class="rombo"><i></i><b></b><i></i></div>
+      <p class="professione">ARCHITETTO</p>
+      <p class="frase">[Una frase breve che descrive lo studio, per esempio il tipo di progetti o il modo di lavorare]</p>
+      <a class="bottone" href="#contatti">SCRIVIMI</a>
+      <div class="gradini" aria-hidden="true"><i style="width:60px"></i><i style="width:120px"></i><i style="width:180px"></i></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STUDIO ===== -->
+<section class="chiara" id="studio">
+  <div class="contenuto">
+    <div class="titolo-sez appare">
+      <small>LO STUDIO</small>
+      <h2>CHI SONO</h2>
+      <div class="rombo"><i></i><b></b><i></i></div>
+    </div>
+    <div class="studio appare">
+      <div class="monogramma"><svg viewBox="0 0 270 270" style="color:#1a1a1c"><use href="#cd"/></svg></div>
+      <div class="stilografica">
+        <!-- testo standard di esempio: da far rivedere all'architetto -->
+        <p>Credo che ogni progetto nasca dall'ascolto. Prima di tracciare una linea voglio conoscere chi vivrà quegli spazi: le abitudini, i desideri, il modo in cui la luce entra nelle sue giornate.</p>
+        <p>Mi occupo di progettazione, ristrutturazioni e interni, e seguo ogni lavoro dalla prima idea fino alla fine del cantiere, con cura per i dettagli, i materiali e i costi.</p>
+        <p>Perché l'architettura, per me, è dare forma al modo in cui desideriamo vivere.</p>
+        <p class="firma">Camilla Domenichini</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVIZI ===== -->
+<section class="chiara alt" id="servizi">
+  <div class="contenuto">
+    <div class="titolo-sez appare">
+      <small>COSA FACCIO</small>
+      <h2>SERVIZI</h2>
+      <div class="rombo"><i></i><b></b><i></i></div>
+    </div>
+    <div class="servizi appare">
+      <div class="servizio">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#a8843f" stroke-width="2"><path d="M6 48 H48 M10 48 V22 L27 8 L44 22 V48"/><rect x="22" y="32" width="10" height="16"/></svg>
+        <h3>PROGETTAZIONE</h3>
+        <p class="segnaposto">[Nuove costruzioni, ampliamenti…]</p>
+      </div>
+      <div class="servizio">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#a8843f" stroke-width="2"><rect x="8" y="12" width="38" height="30"/><path d="M8 26 H46 M27 12 V42"/></svg>
+        <h3>RISTRUTTURAZIONI</h3>
+        <p class="segnaposto">[Case, appartamenti, negozi…]</p>
+      </div>
+      <div class="servizio">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#a8843f" stroke-width="2"><path d="M8 40 H46 M12 40 V28 H42 V40 M16 28 V20 H38 V28"/><path d="M14 46 V40 M40 46 V40"/></svg>
+        <h3>INTERNI</h3>
+        <p class="segnaposto">[Arredo su misura, luci, materiali…]</p>
+      </div>
+      <div class="servizio">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#a8843f" stroke-width="2"><path d="M14 6 H34 L42 14 V48 H14 Z M34 6 V14 H42"/><path d="M20 24 H36 M20 31 H36 M20 38 H30"/></svg>
+        <h3>PRATICHE</h3>
+        <p class="segnaposto">[Permessi, direzione lavori, catasto…]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGETTI ===== -->
+<section class="chiara" id="progetti">
+  <div class="contenuto">
+    <div class="titolo-sez appare">
+      <small>LAVORI SCELTI</small>
+      <h2>PROGETTI</h2>
+      <div class="rombo"><i></i><b></b><i></i></div>
+    </div>
+    <div class="progetti appare">
+      <a class="progetto" href="#progetti">
+        <div class="foto"><svg viewBox="0 0 220 215"><use href="#torre"/></svg><em>[foto]</em></div>
+        <div class="didascalia"><h3>[NOME PROGETTO]</h3><p>[Luogo · anno]</p></div>
+      </a>
+      <a class="progetto" href="#progetti">
+        <div class="foto"><svg viewBox="0 0 220 215"><use href="#torre"/></svg><em>[foto]</em></div>
+        <div class="didascalia"><h3>[NOME PROGETTO]</h3><p>[Luogo · anno]</p></div>
+      </a>
+      <a class="progetto" href="#progetti">
+        <div class="foto"><svg viewBox="0 0 220 215"><use href="#torre"/></svg><em>[foto]</em></div>
+        <div class="didascalia"><h3>[NOME PROGETTO]</h3><p>[Luogo · anno]</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATTI: il retro del biglietto ===== -->
+<section class="chiara alt" id="contatti">
+  <div class="contenuto">
+    <div class="titolo-sez appare">
+      <small>PARLIAMO DEL TUO PROGETTO</small>
+      <h2>CONTATTI</h2>
+      <div class="rombo"><i></i><b></b><i></i></div>
+    </div>
+    <div class="contatti appare">
+      <div class="monogramma" style="max-width:260px;justify-self:center"><svg viewBox="0 0 270 270" style="color:#1a1a1c"><use href="#cd"/></svg></div>
+      <div class="linea"></div>
+      <div>
+        <div class="riga"><span>TEL</span><a href="tel:+393466906493">+39 346 690 6493</a></div>
+        <div class="riga"><span>EMAIL</span><a href="mailto:akma83@hotmail.it">akma83@hotmail.it</a></div>
+        <div class="riga"><span>STUDIO</span><a class="segnaposto">[indirizzo]</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="gradini" aria-hidden="true"><i style="width:40px"></i><i style="width:80px"></i><i style="width:120px"></i></div>
+  <strong>CAMILLA DOMENICHINI</strong><br>
+  Architetto · <span class="segnaposto">[P. IVA e n. iscrizione all'Ordine]</span>
+</footer>
+
+<div class="bozza">BOZZA</div>
+
+<script>
+  // fa comparire le sezioni mentre si scorre la pagina
+  const osserva = new IntersectionObserver(voci => voci.forEach(v => {
+    if (v.isIntersecting) { v.target.classList.add('visto'); osserva.unobserve(v.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.appare').forEach(el => osserva.observe(el));
+
+  // ---------- liquido sotto il telo nero, che si increspa a ogni battito ----------
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tela = document.getElementById('liquido');
+    const ctx = tela.getContext('2d');
+    const apertura = document.getElementById('inizio');
+    const nome = apertura.querySelector('h1');
+    const CELLA = 4;                 // 1 punto del liquido ogni 4 pixel: leggero e già morbido
+    let W, H, ora, prima, img, smorza;
+
+    function misura() {
+      W = Math.ceil(apertura.clientWidth / CELLA) + 2;
+      H = Math.ceil(apertura.clientHeight / CELLA) + 2;
+      tela.width = W; tela.height = H;               // il browser lo allarga sfumando
+      ora = new Float32Array(W * H); prima = new Float32Array(W * H);
+      img = ctx.createImageData(W, H);
+      // quanto si smorzano le onde in ogni punto: pochissimo in mezzo, così arrivano fino ai bordi;
+      // vicino ai bordi di più, così si spengono lì come su una riva e non tornano indietro
+      smorza = new Float32Array(W * H);
+      const bx = Math.max(6, W * 0.06), by = Math.max(6, H * 0.08);
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) {
+          const v = Math.min(1, Math.min(x, W - 1 - x) / bx, Math.min(y, H - 1 - y) / by);
+          smorza[y * W + x] = 0.93 + (0.9975 - 0.93) * Math.sqrt(v);
+        }
+    }
+    misura();
+    addEventListener('resize', misura);
+
+    // una spinta da sotto il telo, lungo tutta la scritta (così l'onda parte ovale, come il nome)
+    function spinta(forza) {
+      const a = apertura.getBoundingClientRect(), n = nome.getBoundingClientRect();
+      const cx = (n.left + n.width / 2 - a.left) / CELLA, cy = (n.top + n.height / 2 - a.top) / CELLA;
+      const rx = n.width / 2 / CELLA, ry = n.height * 1.2 / CELLA;   // spinta alta: onde lunghe e morbide
+      for (let y = Math.max(1, Math.floor(cy - ry)); y < Math.min(H - 1, cy + ry); y++)
+        for (let x = Math.max(1, Math.floor(cx - rx)); x < Math.min(W - 1, cx + rx); x++) {
+          const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
+          if (d < 1) ora[y * W + x] += forza * (1 - d);
+        }
+    }
+
+    // battito sotto il telo (il nome resta fermo): colpo forte (tu) e colpo più debole (tum), ogni 2,1 secondi
+    function battito() {
+      if (!visibile || document.hidden) return;      // se il fondo non si vede, niente spinte accumulate
+      spinta(-18); setTimeout(() => spinta(-10), 210);   // spinte leggere: superficie di un lago calmo
+    }
+
+    function passo() {
+      for (let y = 1; y < H - 1; y++) {
+        for (let x = 1, i = y * W + 1; x < W - 1; x++, i++) {
+          prima[i] = ((ora[i - 1] + ora[i + 1] + ora[i - W] + ora[i + W]) * 0.5 - prima[i]) * smorza[i];
+        }
+      }
+      const t = ora; ora = prima; prima = t;
+    }
+
+    // disegna una via di mezzo tra il passo precedente e quello attuale (f da 0 a 1),
+    // così anche con le onde rallentate il movimento resta fluido
+    function disegna(f) {
+      const d = img.data, g = 1 - f;
+      const h = i => prima[i] * g + ora[i] * f;
+      for (let y = 1; y < H - 1; y++) {
+        for (let x = 1, i = y * W + 1; x < W - 1; x++, i++) {
+          // luce radente dall'alto a sinistra: le creste brillano appena, gli avvallamenti scuriscono
+          const luce = (h(i - 1) - h(i + 1)) + (h(i - W) - h(i + W));
+          const l = Math.max(-12, Math.min(22, luce * 2.4));
+          const p = i * 4;
+          d[p]     = 20 + l * 1.0;   // nero del fondo (#141518) + riflesso caldo, appena dorato
+          d[p + 1] = 21 + l * 0.86;
+          d[p + 2] = 24 + l * 0.62;
+          d[p + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // velocità delle onde: 1 = 60 passi al secondo; più basso = più lente.
+    const VELOCITA = 0.2;
+    // le onde seguono il tempo vero (60 passi al secondo a velocità 1), non la frequenza dello schermo:
+    // così vanno uguali su un telefono a 60 Hz e su un monitor a 144 Hz
+    let visibile = true, avanzo = 0, ultimo = performance.now();
+    new IntersectionObserver(v => { visibile = v[0].isIntersecting; ultimo = performance.now(); }).observe(apertura);
+    (function giro(adesso) {
+      if (visibile && adesso) {
+        avanzo += VELOCITA * Math.min(100, adesso - ultimo) / (1000 / 60);
+        let n = 0;
+        while (avanzo >= 1 && n++ < 4) { passo(); avanzo -= 1; }
+        if (avanzo >= 1) avanzo = 0;
+        disegna(avanzo);
+      }
+      ultimo = adesso || performance.now();
+      requestAnimationFrame(giro);
+    })();
+
+    battito();
+    setInterval(battito, 2100);
+  })();
+</script>
+</body>
+</html>
